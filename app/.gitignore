@@ -1,0 +1,9 @@
+/build
+build.gradle.kts
+/.idea
+/local.properties
+*.iml
+.gradle
+.DS_STORE
+.externalNativeBuild
+/captures
