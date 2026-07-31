@@ -1,8 +1,8 @@
 package com.example.shoppinglist.domain
 
-class GetShopListUseCase {
+class GetShopListUseCase(private val shopListRepository: ShopListRepository) {
 
-    fun getShopList() {
-        TODO()
+    fun getShopList():List<ShopItem> {
+        return shopListRepository.getShopList()
     }
 }
