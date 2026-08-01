@@ -7,6 +7,13 @@ object ShopListRepositoryImpl : ShopListRepository {
     private val shopList = mutableSetOf<ShopItem>()
     private var autoIncrementId = 0
 
+    init {
+        for (i in 0 until  10){
+            val item = ShopItem("name $i", i.toDouble(), true)
+            addShopItem(item)
+        }
+    }
+
     override fun getShopList(): List<ShopItem> {
         return shopList.toList()
     }

@@ -1,7 +1,7 @@
 package com.example.shoppinglist.domain
 
 data class ShopItem(
-    val nae: String,
+    val name: String,
     val count: Double,
     val enabled: Boolean,
     var id: Int = UNDEFINED_ID
