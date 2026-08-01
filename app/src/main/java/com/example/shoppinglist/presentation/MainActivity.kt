@@ -32,12 +32,9 @@ class MainActivity : ComponentActivity() {
             }
         }
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
-        viewModel.shopList.observe(this){
+        viewModel.shopList.observe(this) {
             Log.d("MainActivityTest", it.toString())
         }
-        viewModel.getShopList()
-        viewModel.deleteShopItem(ShopItem("name 0", 0.0, true, 0))
-        viewModel.changeEnabledState(ShopItem("name 1", 0.0, true, 1))
     }
 }
 
