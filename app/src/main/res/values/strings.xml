@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">ShoppingList</string>
+    <string name="add_shop_item_to_list">добавить элемент в список покупок</string>
 </resources>
