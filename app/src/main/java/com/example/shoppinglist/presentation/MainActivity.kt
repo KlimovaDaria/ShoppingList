@@ -3,13 +3,10 @@ package com.example.shoppinglist.presentation
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.view.ActionMode
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.shoppinglist.R
-import com.example.shoppinglist.domain.DeleteShopItemUseCase
-import com.example.shoppinglist.domain.ShopItem
 
 class MainActivity : AppCompatActivity() {
     private lateinit var viewModel: MainViewModel
@@ -24,7 +21,7 @@ class MainActivity : AppCompatActivity() {
         setUpRV()
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
         viewModel.shopList.observe(this) {
-            shopListAdapter.shopList = it
+            shopListAdapter.submitList(it)
         }
     }
 
@@ -79,7 +76,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun swipeShopItem(shopItemViewHolder: RecyclerView.ViewHolder) {
         val pos = shopItemViewHolder.adapterPosition
-        val shopList = shopListAdapter.shopList[pos]
+        val shopList = shopListAdapter.currentList[pos]
         viewModel.deleteShopItem(shopList)
     }
 
