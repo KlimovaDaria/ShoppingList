@@ -101,4 +101,6 @@ class ShopItemViewModel : ViewModel() {
     private fun resetErrorInputCount() {
         _errInputCount.value = false
     }
+
+
 }
