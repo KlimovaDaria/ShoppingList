@@ -76,14 +76,14 @@ class ShopItemViewModel : ViewModel() {
             try {
                 count.trim().toDouble()
             } catch (e: Exception) {
-                throw IllegalArgumentException("invalid number")
+                0.0
             }
         } ?: 0.0
     }
 
     private fun validateInput(name: String, count: Double): Boolean {
         var res = true
-        if (name.isEmpty()) {
+        if (name.isBlank()) {
             res = false
             _errInputName.value = true
         }
@@ -94,11 +94,11 @@ class ShopItemViewModel : ViewModel() {
         return res
     }
 
-    private fun resetErrorInputName() {
+    fun resetErrorInputName() {
         _errInputName.value = false
     }
 
-    private fun resetErrorInputCount() {
+    fun resetErrorInputCount() {
         _errInputCount.value = false
     }
 
