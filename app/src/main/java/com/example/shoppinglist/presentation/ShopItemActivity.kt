@@ -15,7 +15,7 @@ import com.google.android.material.textfield.TextInputLayout
 
 
 class ShopItemActivity : AppCompatActivity() {
-    private lateinit var tilName: TextInputLayout
+    /*private lateinit var tilName: TextInputLayout
     private lateinit var tilCount: TextInputLayout
     private lateinit var etName: EditText
     private lateinit var etCount: EditText
@@ -23,20 +23,20 @@ class ShopItemActivity : AppCompatActivity() {
 
     private lateinit var viewModel: ShopItemViewModel
     private var mode: String = ""
-    private var shopItemID: Int = ShopItem.UNDEFINED_ID
+    private var shopItemID: Int = ShopItem.UNDEFINED_ID*/
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_shop_item)
-        parseIntent()
+        /*parseIntent()
         viewModel = ViewModelProvider(this)[ShopItemViewModel::class.java]
         initViews()
         addChangedTextListeners()
         launchRightMode()
-        observeViewModel()
+        observeViewModel()*/
     }
 
-    private fun observeViewModel() {
+    /*private fun observeViewModel() {
         viewModel.closeScreen.observe(this) {
             finish()
         }
@@ -148,7 +148,7 @@ class ShopItemActivity : AppCompatActivity() {
             }
             shopItemID = intent.getIntExtra(SHOP_ITEM_ID, ShopItem.UNDEFINED_ID)
         }
-    }
+    }*/
 
     companion object {
         private const val EXTRA_SCREEN_MODE = "extra_mode"
