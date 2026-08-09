@@ -27,8 +27,7 @@ class ShopItemFragment(
     private lateinit var buttonSave: Button
 
     private lateinit var viewModel: ShopItemViewModel
-    private var mode: String = ""
-    private var shopItemID: Int = ShopItem.UNDEFINED_ID
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -53,7 +52,7 @@ class ShopItemFragment(
 
     private fun observeViewModel() {
         viewModel.closeScreen.observe(viewLifecycleOwner) {
-           // finish()
+           activity?.onBackPressed()
         }
         viewModel.errInputName.observe(viewLifecycleOwner) {
             if (it) {
@@ -72,7 +71,7 @@ class ShopItemFragment(
     }
 
     private fun launchRightMode() {
-        when (mode) {
+        when (screenMode) {
             MODE_EDIT -> launchEditMode()
             MODE_ADD -> launchAddMode()
         }
@@ -120,7 +119,7 @@ class ShopItemFragment(
     }
 
     private fun launchEditMode() {
-        viewModel.getShopItem(shopItemID)
+        viewModel.getShopItem(shopItemId)
         viewModel.shopItemLD.observe(viewLifecycleOwner) {
             etName.setText(it.name)
             etCount.setText(it.count.toString())
@@ -168,6 +167,14 @@ class ShopItemFragment(
         private const val INVALID_NANE = "invalid name"
 
         private const val INVALID_COUNT = "invalid count"
+
+        fun newInstanceAddItem(): ShopItemFragment{
+            return ShopItemFragment(MODE_ADD)
+        }
+
+        fun newInstanceEditItem(shopItemID: Int): ShopItemFragment{
+            return ShopItemFragment(MODE_EDIT, shopItemID)
+        }
 
         fun newIntentAddItem(context: Context): Intent {
             val intent = Intent(context, ShopItemActivity::class.java)

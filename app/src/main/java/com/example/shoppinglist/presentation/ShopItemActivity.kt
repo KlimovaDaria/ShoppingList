@@ -21,19 +21,16 @@ class ShopItemActivity : AppCompatActivity() {
     private lateinit var etCount: EditText
     private lateinit var buttonSave: Button
 
-    private lateinit var viewModel: ShopItemViewModel
+    private lateinit var viewModel: ShopItemViewModel*/
     private var mode: String = ""
-    private var shopItemID: Int = ShopItem.UNDEFINED_ID*/
+    private var shopItemID: Int = ShopItem.UNDEFINED_ID
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_shop_item)
-        /*parseIntent()
-        viewModel = ViewModelProvider(this)[ShopItemViewModel::class.java]
-        initViews()
-        addChangedTextListeners()
+        parseIntent()
         launchRightMode()
-        observeViewModel()*/
+      /*  observeViewModel()*/
     }
 
     /*private fun observeViewModel() {
@@ -54,15 +51,19 @@ class ShopItemActivity : AppCompatActivity() {
                 tilCount.error = null
             }
         }
-    }
+    }*/
 
     private fun launchRightMode() {
-        when (mode) {
-            MODE_EDIT -> launchEditMode()
-            MODE_ADD -> launchAddMode()
+        val fragment = when (mode) {
+            MODE_EDIT -> ShopItemFragment.newInstanceEditItem(shopItemID)
+            MODE_ADD -> ShopItemFragment.newInstanceAddItem()
+            else -> throw RuntimeException("mode $mode is unknown")
         }
+        supportFragmentManager.beginTransaction()
+            .add(R.id.shop_item_container,fragment)
+            .commit()
     }
-
+/*
     private fun addChangedTextListeners() {
         etName.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(p0: Editable?) {
@@ -131,7 +132,7 @@ class ShopItemActivity : AppCompatActivity() {
         etName = findViewById(R.id.et_name)
         etCount = findViewById(R.id.et_count)
         buttonSave = findViewById(R.id.save_button)
-    }
+    }*/
 
     private fun parseIntent() {
         if (!intent.hasExtra(EXTRA_SCREEN_MODE)) {
@@ -148,7 +149,7 @@ class ShopItemActivity : AppCompatActivity() {
             }
             shopItemID = intent.getIntExtra(SHOP_ITEM_ID, ShopItem.UNDEFINED_ID)
         }
-    }*/
+    }
 
     companion object {
         private const val EXTRA_SCREEN_MODE = "extra_mode"
