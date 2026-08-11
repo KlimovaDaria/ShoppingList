@@ -3,6 +3,7 @@ package com.example.shoppinglist.presentation
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentContainerView
 import androidx.lifecycle.ViewModelProvider
@@ -11,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.shoppinglist.R
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), ShopItemFragment.OnEditingFinishListener {
     private lateinit var viewModel: MainViewModel
     private lateinit var shopListAdapter: ShopListAdapter
     private lateinit var recyclerView: RecyclerView
@@ -115,6 +116,12 @@ class MainActivity : AppCompatActivity() {
         val pos = shopItemViewHolder.adapterPosition
         val shopList = shopListAdapter.currentList[pos]
         viewModel.deleteShopItem(shopList)
+    }
+
+
+    override fun onEditingFinish(){
+        Toast.makeText(this, "Success", Toast.LENGTH_SHORT).show()
+        supportFragmentManager.popBackStack()
     }
 
 }
