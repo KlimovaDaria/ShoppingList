@@ -1,16 +1,23 @@
 package com.example.shoppinglist.presentation
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.shoppinglist.data.ShopListRepositoryImpl
 import com.example.shoppinglist.domain.AddShopItemUseCase
 import com.example.shoppinglist.domain.EditShopItemUseCase
 import com.example.shoppinglist.domain.GetShopItemUseCase
 import com.example.shoppinglist.domain.ShopItem
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
-class ShopItemViewModel : ViewModel() {
-    private val repo = ShopListRepositoryImpl
+class ShopItemViewModel(application: Application) : AndroidViewModel(application) {
+    private val repo = ShopListRepositoryImpl(application)
 
     private val getShopItemUseCase = GetShopItemUseCase(repo)
 
@@ -35,8 +42,11 @@ class ShopItemViewModel : ViewModel() {
         get() = _closeScreen
 
     fun getShopItem(id: Int) {
-        val item = getShopItemUseCase.getShopItem(id)
-        _shopItemLD.value = item
+        viewModelScope.launch {
+            val item = getShopItemUseCase.getShopItem(id)
+            _shopItemLD.value = item
+        }
+
     }
 
     fun editShopItem(inputName: String?, inputCount: String?) {
@@ -45,9 +55,12 @@ class ShopItemViewModel : ViewModel() {
         val fieldsIsValid = validateInput(name, count)
         if (fieldsIsValid) {
             _shopItemLD.value?.let {
-                val item = it.copy(name = name, count = count)
-                editShopItemUseCase.editShopItem(item)
-                finishWork()
+                viewModelScope.launch {
+                    val item = it.copy(name = name, count = count)
+                    editShopItemUseCase.editShopItem(item)
+                    finishWork()
+                }
+
             }
         }
     }
@@ -57,9 +70,12 @@ class ShopItemViewModel : ViewModel() {
         val count = parseCount(inputCount)
         val fieldsIsValid = validateInput(name, count)
         if (fieldsIsValid) {
-            val shopItem = ShopItem(name, count, true)
-            addShopItemUseCase.addShopItem(shopItem)
-            finishWork()
+            viewModelScope.launch {
+                val shopItem = ShopItem(name, count, true)
+                addShopItemUseCase.addShopItem(shopItem)
+                finishWork()
+            }
+
         }
     }
 
@@ -101,6 +117,5 @@ class ShopItemViewModel : ViewModel() {
     fun resetErrorInputCount() {
         _errInputCount.value = false
     }
-
 
 }

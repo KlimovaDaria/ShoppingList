@@ -9,6 +9,7 @@ import androidx.room.RoomDatabase
 abstract class AppDataBase : RoomDatabase() {
 
     abstract fun shopListDAO(): ShopListDAO
+
     companion object {
         private var instant: AppDataBase? = null
         private val lock = Any()
@@ -26,8 +27,10 @@ abstract class AppDataBase : RoomDatabase() {
                     application,
                     AppDataBase::class.java,
                     DB_NAME
-                ).build()
-                instant=db
+                )
+                    .allowMainThreadQueries()
+                    .build()
+                instant = db
                 return db
             }
 

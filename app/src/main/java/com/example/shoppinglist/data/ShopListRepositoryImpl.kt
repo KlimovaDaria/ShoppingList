@@ -1,52 +1,35 @@
 package com.example.shoppinglist.data
 
+import android.app.Application
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.map
 import com.example.shoppinglist.domain.ShopItem
 import com.example.shoppinglist.domain.ShopListRepository
-import java.util.Comparator
-import kotlin.random.Random
 
-object ShopListRepositoryImpl : ShopListRepository {
-    private val shopList = sortedSetOf<ShopItem>({ p0, p1 -> p0.id.compareTo(p1.id) })
-    private val shopLiveData = MutableLiveData<List<ShopItem>>()
-    private var autoIncrementId = 0
+class ShopListRepositoryImpl(application: Application) : ShopListRepository {
+    private val shopListDAO = AppDataBase.getInstance(application).shopListDAO()
+    private val mapper = ShopListMapper()
 
-    init {
-        for (i in 0 until 10) {
-            val item = ShopItem("name $i", i.toDouble(), Random.nextBoolean())
-            addShopItem(item)
-        }
+    override fun getShopList(): LiveData<List<ShopItem>> = shopListDAO.getShopList().map {
+        mapper.mapListDBModelToListEntity(it)
     }
 
-    override fun getShopList(): LiveData<List<ShopItem>> {
-        return shopLiveData
+    override suspend fun addShopItem(shopItem: ShopItem) {
+        shopListDAO.addShopItem(mapper.mapEntityToDBModel(shopItem))
     }
 
-    override fun addShopItem(shopItem: ShopItem) {
-        if (shopItem.id == ShopItem.UNDEFINED_ID) {
-            shopItem.id = autoIncrementId++
-        }
-        shopList.add(shopItem)
-        updateData()
+    override suspend fun deleteShopItem(shopItem: ShopItem) {
+        shopListDAO.deleteShopItem(shopItem.id)
     }
 
-    override fun deleteShopItem(shopItem: ShopItem) {
-        shopList.remove(shopItem)
-        updateData()
+    override suspend fun editShopItem(shopItem: ShopItem) {
+        shopListDAO.addShopItem(mapper.mapEntityToDBModel(shopItem))
     }
 
-    override fun editShopItem(shopItem: ShopItem) {
-        val oldEl = getShopItem(shopItem.id)
-        shopList.remove(oldEl)
-        addShopItem(shopItem)
+    override suspend fun getShopItem(id: Int): ShopItem {
+        val shopItem = shopListDAO.getShopItem(id)
+        return mapper.mapDBModelToEntity(shopItem)
     }
 
-    override fun getShopItem(id: Int): ShopItem {
-        return shopList.find { it.id == id } ?: throw RuntimeException("element with $id not found")
-    }
-
-    private fun updateData() {
-        shopLiveData.value = shopList.toList()
-    }
 }
